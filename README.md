@@ -1,5 +1,8 @@
-# Macrion developer archives
+# Macrion developer and asset archives
 
-Release assets contain compiler mappings and technical build metadata for debugging Macrion. They are indexed by R8 mapping ID.
+This repository hosts standalone downloadable assets and release compiler diagnostics for [Macrion](https://github.com/vibhor1102/Macrion):
 
-Application downloads are in [Macrion](https://github.com/vibhor1102/Macrion/releases). No crash reports, user data, credentials, or signing keys belong here.
+- `r8-*` releases contain R8/native compiler mappings and technical build metadata indexed by R8 mapping ID.
+- `recognition-models-*` releases contain optional on-demand NCNN OCR language packs built from [scripts/ocr-models](scripts/ocr-models/build_models.py) for non-Latin scripts.
+
+Application downloads remain in [Macrion](https://github.com/vibhor1102/Macrion/releases). No crash reports, user data, credentials, or signing keys belong here.
