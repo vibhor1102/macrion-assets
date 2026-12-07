@@ -43,19 +43,23 @@ jobs:
 
       - name: Resolve tag name
         id: tag
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG_NAME: ${{ inputs.tag_name }}
         run: |
-          if [[ "${{ github.ref_type }}" == "tag" ]]; then
-            tag="${{ github.ref_name }}"
+          if [[ "$REF_TYPE" == "tag" ]]; then
+            tag="$REF_NAME"
           else
-            tag="${{ inputs.tag_name }}"
+            tag="$INPUT_TAG_NAME"
           fi
           if ! [[ "$tag" =~ ^recognition-models-[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]; then
             echo "Invalid recognition-model release tag: '$tag'." >&2
             exit 1
           fi
           version="${tag#recognition-models-}"
-          echo "name=$tag" >> $GITHUB_OUTPUT
-          echo "version=$version" >> $GITHUB_OUTPUT
+          echo "name=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@v7
