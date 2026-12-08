@@ -3,7 +3,7 @@ paddlepaddle==3.3.1
 onnx==1.22.0
 onnxsim-prebuilt==0.4.39.post2
 numpy==2.5.3
-pyyaml==6.0.3
+pyyaml==6.0.4
 requests==2.34.2
 onnxruntime==1.29.0
 pnnx
